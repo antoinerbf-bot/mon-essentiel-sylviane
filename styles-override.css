@@ -367,3 +367,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(prefers-reduced-motion:reduce){
   .nav>a:not(.nav-cta):after{transition:none}
 }
+
+/* Progressive enhancement: content remains visible without JavaScript */
+.reveal{opacity:1;transform:none}
+html.js-enabled .reveal{opacity:0;transform:translateY(28px) scale(.995)}
+html.js-enabled .reveal.visible{opacity:1;transform:none}
+.hero-portrait-frame{translate:-50% calc(-50% + var(--portrait-shift,0px))}
+@media(prefers-reduced-motion:reduce){
+ html.js-enabled .reveal{opacity:1;transform:none}
+}
