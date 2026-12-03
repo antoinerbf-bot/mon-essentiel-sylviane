@@ -11,7 +11,7 @@ document.documentElement.classList.add('js-enabled');
  revealItems.forEach((el,i)=>{el.classList.add('reveal');if(el.classList.contains('service-card'))el.style.setProperty('--delay',(i%2)*100+'ms')});
  if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -35px 0px'});revealItems.forEach(el=>observer.observe(el))}else revealItems.forEach(el=>el.classList.add('visible'));
  // Scroll progress and subtle parallax; restrained on mobile, disabled for reduced motion.
- const root=document.documentElement,parallaxItems=[...document.querySelectorAll('.hero-video,.hero-still,.manifesto-video video,.atelier-picture img,.visit-image img')];let raf=false;
+ const root=document.documentElement,parallaxItems=[...document.querySelectorAll('.hero-still,.manifesto-video img,.atelier-picture img,.visit-image img')];let raf=false;
  const updateScroll=()=>{const max=root.scrollHeight-innerHeight;root.style.setProperty('--page-progress',max>0?String(scrollY/max):'0');
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){parallaxItems.forEach((el,i)=>{const rect=el.parentElement.getBoundingClientRect();if(rect.bottom<0||rect.top>innerHeight)return;const progress=(innerHeight-rect.top)/(innerHeight+rect.height);const amplitude=innerWidth<700?10:26;const offset=(progress-.5)*amplitude;el.style.transform='translate3d(0,'+offset+'px,0) scale(1.06)'})}
   raf=false};
