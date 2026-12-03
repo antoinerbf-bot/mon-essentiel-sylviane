@@ -1,0 +1,73 @@
+/* Direction artistique affinée — Mon Essentiel */
+:root{--cream:#f7f2e9;--paper:#fcf9f4;--sage:#718273;--sage-deep:#586b5d;--rose:#b98280;--rose-soft:#f1e3de;--sand:#e9dfd2;--ink:#49413b;--gold:#b69b70}
+body{background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}
+.topline{background:#e9e4d9;color:#82776d;letter-spacing:1.5px}
+.header{background:rgba(247,242,233,.94);border-color:#e5dace;backdrop-filter:blur(14px)}
+.brand img{max-height:92px;object-fit:contain}
+.nav a{font-size:12px;letter-spacing:.2px}
+.nav .nav-cta{background:var(--sage-deep);color:#fff;border-radius:40px;padding:13px 20px}
+.hero{min-height:700px;gap:6vw;padding-top:72px;padding-bottom:74px}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(54px,6vw,82px);line-height:.98;letter-spacing:-1.5px;color:#4c433d}
+.hero h1 em{color:var(--rose);font-weight:400}
+.hero-lead{font-family:'Cormorant Garamond',serif;font-size:22px;color:#70655c;line-height:1.4}
+.hero-text{font-size:13px;line-height:1.95;color:#81766c}
+.hero-visual{min-height:530px}
+.hero-halo{background:#e6e9df;border:1px solid #d4daca;border-radius:48% 52% 51% 49%}
+.hero-portrait-frame{border:10px solid #fbf7f0;border-radius:48% 48% 5px 5px;box-shadow:0 25px 65px #6b58451c;transform:rotate(-2deg)}
+.hero-portrait-frame img{object-position:center 35%}
+.hero-stamp{background:#f4e8e2;border:1px solid #d8bdb2;color:#92716c;border-radius:50%;box-shadow:0 10px 30px #8b766322;transform:rotate(8deg)}
+.hero-caption{background:#f8f3eb;padding:12px 18px;box-shadow:0 8px 25px #66533b14}
+.hero-caption .caption-script,.profile-quote .quote-script{font-family:'Playwrite BE WAL',cursive;color:var(--rose)}
+.button-primary,.nav-cta{background:var(--sage-deep);border-radius:3px}
+.button-primary:hover{background:#4d6252}
+.text-link{color:var(--sage-deep);border-color:#bdc7b9}
+.intro-band{background:#e8e9df;padding:52px 24px}
+.intro-band p{font-family:'Cormorant Garamond',serif;font-size:28px;color:#6c685f;line-height:1.35}
+.intro-band p em{color:var(--rose)}
+.needs,.services,.faq{padding-top:112px;padding-bottom:112px}
+.section-heading h2,.approach-copy h2,.profile-copy h2,.workshop-copy h2,.place-copy h2,.contact-copy h2{font-family:'Cormorant Garamond',serif;font-size:clamp(46px,5vw,66px);line-height:1.02;letter-spacing:-1px}
+.section-heading h2 em,.approach-copy h2 em,.profile-copy h2 em,.workshop-copy h2 em,.place-copy h2 em,.contact-copy h2 em{color:var(--rose);font-weight:400}
+.section-intro,.section-heading p:not(.eyebrow){color:#7b7168;line-height:1.9}
+.need-grid{gap:18px}
+.need-card{background:#f1e7e0;border:1px solid #e4d4c9;border-radius:3px;padding:29px;min-height:280px;transition:transform .25s,box-shadow .25s}
+.need-card:nth-child(2),.need-card:nth-child(5){background:#e8ede5;border-color:#d6dfd3}
+.need-card:nth-child(3){background:#f3ecdf;border-color:#e7dccb}
+.need-card:nth-child(4){background:#eee8e9;border-color:#e0d5d8}
+.need-card:hover{transform:translateY(-5px);box-shadow:0 18px 42px #61544314}
+.need-card h3{font-family:'Cormorant Garamond',serif;font-size:27px;color:#4c433d}
+.need-card p{color:#7a7067;line-height:1.8}
+.need-footer{border-top:1px solid #d6c9bd;color:var(--sage-deep)}
+.approach{background:#e8e9df;gap:8vw;padding:85px clamp(25px,9vw,140px)}
+.approach-image{border:10px solid #f8f3eb;box-shadow:0 22px 55px #51463618}
+.approach-copy{max-width:540px}
+.approach-copy p{line-height:1.95;color:#746e64}
+.service-card,.service-item,.service-row{border-color:#e3d9cd}
+.service-card{background:#fcf9f4}
+.service-card h3,.service-item h3{font-family:'Cormorant Garamond',serif;font-size:27px}
+.service-price strong,.service-meta strong{font-family:'Cormorant Garamond',serif;color:var(--sage-deep)}
+.included-note{background:#e8ede5;border:1px solid #d8e0d4;padding:22px 26px}
+.profile{padding-top:115px;padding-bottom:115px;background:#efe6de}
+.profile-photo{border:10px solid #faf6ef;box-shadow:0 24px 55px #62513d18}
+.profile-copy p{line-height:1.95;color:#756b63}
+.profile-seal{background:#e1e9df;color:var(--sage-deep);border:1px solid #cbd6c8}
+.profile-quote{border-top:1px solid #d9c9bd}
+.social-proof{background:#e8e9df;padding:90px 24px}
+.social-proof h2{font-family:'Cormorant Garamond',serif;font-size:clamp(38px,4vw,54px)}
+.social-proof h2 em{color:var(--rose)}
+.workshops{padding-top:115px;padding-bottom:115px}
+.workshop-art{background:radial-gradient(circle at center,#f5e9e1 0,#e9e6dc 62%,transparent 63%)}
+.workshop-center{background:#f7f1e8;border:1px solid #ddcfc1;box-shadow:0 20px 50px #62513d15}
+.workshop-center b{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--rose)}
+.workshop-price strong{font-family:'Cormorant Garamond',serif;color:var(--sage-deep)}
+.place-band{background:#e8ede5;padding:85px 0}
+.place-map{background:#f7f2e9;border:1px solid #dce3d8}
+.faq-item{border-color:#e1d7cb}
+.faq-item summary{font-family:'Cormorant Garamond',serif;font-size:22px}
+.contact{background:#667a6b}
+.contact-form{background:#fbf7f0;border:1px solid #e6d9cb;box-shadow:0 20px 55px #35463924}
+.contact-form input,.contact-form textarea,.contact-form select{border-color:#d9cfc2;background:transparent}
+.button-light{background:#f7f2e9;color:var(--sage-deep)}
+.footer{background:#eee7dd}
+.footer-brand img{max-width:155px}
+.floating-whatsapp{background:#5d7563;border-radius:40px;box-shadow:0 8px 25px #3e574744}
+@media(max-width:760px){.hero{padding-top:52px}.hero h1{font-size:clamp(46px,12vw,61px)}.intro-band p{font-size:21px}.needs,.services,.faq{padding-top:75px;padding-bottom:75px}.approach{padding:58px 25px;gap:38px}.profile{padding-top:75px;padding-bottom:75px}.workshops{padding-top:75px;padding-bottom:75px}.place-band{padding:65px 0}}
