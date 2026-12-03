@@ -35,3 +35,18 @@ document.querySelector('#contact-form')?.addEventListener('submit',event=>{event
   card.addEventListener('pointerleave',()=>{card.style.transform='';});
  });
 })();
+
+
+/* Final interaction polish — accessible, quiet and mobile-first */
+(()=>{
+ const menuButton=document.querySelector('.menu-toggle');
+ const menu=document.querySelector('.nav');
+ const closeMenu=()=>{menu?.classList.remove('open');menuButton?.setAttribute('aria-expanded','false');menuButton?.setAttribute('aria-label','Ouvrir le menu');};
+ menuButton?.addEventListener('click',()=>{const expanded=menuButton.getAttribute('aria-expanded')==='true';menuButton.setAttribute('aria-expanded',String(!expanded));menuButton.setAttribute('aria-label',expanded?'Ouvrir le menu':'Fermer le menu');});
+ menu?.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
+ document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMenu();});
+ const year=document.querySelector('#year');if(year)year.textContent=String(new Date().getFullYear());
+ const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!reduceMotion&&'IntersectionObserver' in window){[...document.querySelectorAll('.need-card,.service-row,.faq-item')].forEach((item,index)=>item.style.setProperty('--reveal-delay',String((index%5)*65)+'ms'));}
+ document.documentElement.classList.add('experience-ready');
+})();
