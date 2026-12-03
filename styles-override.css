@@ -526,3 +526,7 @@ body{background:var(--me-ivory);color:#394238}
  html{scroll-behavior:auto}
  .reveal,.approach-image img,.need-card{transition:none!important}
 }
+
+/* Staggered entrance timing for the editorial grid */
+.reveal{transition-delay:var(--reveal-delay,0ms)}
+@media(prefers-reduced-motion:reduce){.reveal{transition-delay:0ms}}
