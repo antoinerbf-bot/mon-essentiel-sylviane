@@ -13,3 +13,9 @@ document.documentElement.classList.add('js-enabled');
  document.querySelector('#contact-form')?.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget);const name=String(f.get('name')||'').trim();const need=String(f.get('need')||'').trim();const message=String(f.get('message')||'').trim();const body=[`Bonjour Sylviane, je m’appelle ${name}.`,need?`Je souhaite échanger au sujet de : ${need}.`:'',message].filter(Boolean).join('\n\n');window.open('https://wa.me/32497240242?text='+encodeURIComponent(body),'_blank','noopener,noreferrer')});
  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){const heroImg=document.querySelector('.hero-image img');let ticking=false;const move=()=>{if(heroImg){const r=heroImg.parentElement.getBoundingClientRect();const p=Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight+r.height)));heroImg.style.transform=`scale(1.04) translateY(${(p-.5)*-22}px)`;}ticking=false};addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(move);ticking=true}},{passive:true});move()}
 })();
+/* Subtle page-progress indicator and scroll-linked image depth */
+(() => {
+ const root=document.documentElement;let raf=false;
+ const update=()=>{const max=root.scrollHeight-innerHeight;root.style.setProperty('--page-progress',max>0?String(scrollY/max):'0');raf=false};
+ addEventListener('scroll',()=>{if(!raf){requestAnimationFrame(update);raf=true}},{passive:true});update();
+})();
