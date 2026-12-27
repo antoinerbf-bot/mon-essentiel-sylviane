@@ -1,0 +1,8 @@
+---
+deployment:
+  tasks:
+    - set -e
+    - export DEPLOYPATH=/home/puzo3938/monessentiel.be
+    - mkdir -p "$DEPLOYPATH/assets"
+    - /bin/cp -f index.html styles.css styles-override.css script.js robots.txt sitemap.xml .htaccess "$DEPLOYPATH/"
+    - /bin/cp -Rf assets/. "$DEPLOYPATH/assets/"
