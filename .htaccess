@@ -4,10 +4,14 @@ Options -Indexes
   RewriteEngine On
   # Preserve Let's Encrypt / AutoSSL validation path
   RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/
+  # Canonicalize /index.html to /
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ https://monessentiel.be/ [R=301,L]
   # Force HTTPS and canonical non-www host in a single 301 redirect
+  RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/
   RewriteCond %{HTTPS} off [OR]
   RewriteCond %{HTTP_HOST} ^www\.monessentiel\.be$ [NC]
-  RewriteRule ^(.*)$ https://monessentiel.be/$1 [R=301,L]
+  RewriteRule ^ https://monessentiel.be%{REQUEST_URI} [R=301,L]
 </IfModule>
 
 <IfModule mod_headers.c>
