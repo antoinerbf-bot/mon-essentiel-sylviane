@@ -1,13 +1,24 @@
 document.documentElement.classList.add('js-enabled');
 const toggle=document.querySelector('.menu-toggle');
 const nav=document.querySelector('.nav');
-toggle?.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
-nav?.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');toggle?.setAttribute('aria-expanded','false');}));
+const closeMenu=()=>{
+ nav?.classList.remove('open');
+ toggle?.setAttribute('aria-expanded','false');
+ toggle?.setAttribute('aria-label','Ouvrir le menu');
+};
+toggle?.addEventListener('click',()=>{
+ if(!nav)return;
+ const open=nav.classList.toggle('open');
+ toggle.setAttribute('aria-expanded',String(open));
+ toggle.setAttribute('aria-label',open?'Fermer le menu':'Ouvrir le menu');
+});
+nav?.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMenu();});
 if('IntersectionObserver' in window){
  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12,rootMargin:'0px 0px -35px 0px'});
  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 }else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));}
-document.querySelector('#year').textContent=new Date().getFullYear();
+const year=document.querySelector('#year');if(year)year.textContent=String(new Date().getFullYear());
 document.querySelector('#contact-form')?.addEventListener('submit',event=>{event.preventDefault();const form=new FormData(event.currentTarget);const name=String(form.get('name')||'').trim();const need=String(form.get('need')||'').trim();const message=String(form.get('message')||'').trim();const body=[`Bonjour Sylviane, je m’appelle ${name}.`,need?`Je souhaite échanger au sujet de : ${need}.`:'',message].filter(Boolean).join('\n\n');window.open(`https://wa.me/32497240242?text=${encodeURIComponent(body)}`,'_blank','noopener,noreferrer');});
 
 /* Subtle depth and scroll movement */
@@ -39,13 +50,6 @@ document.querySelector('#contact-form')?.addEventListener('submit',event=>{event
 
 /* Final interaction polish — accessible, quiet and mobile-first */
 (()=>{
- const menuButton=document.querySelector('.menu-toggle');
- const menu=document.querySelector('.nav');
- const closeMenu=()=>{menu?.classList.remove('open');menuButton?.setAttribute('aria-expanded','false');menuButton?.setAttribute('aria-label','Ouvrir le menu');};
- menuButton?.addEventListener('click',()=>{const expanded=menuButton.getAttribute('aria-expanded')==='true';menuButton.setAttribute('aria-expanded',String(!expanded));menuButton.setAttribute('aria-label',expanded?'Ouvrir le menu':'Fermer le menu');});
- menu?.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
- document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMenu();});
- const year=document.querySelector('#year');if(year)year.textContent=String(new Date().getFullYear());
  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(!reduceMotion&&'IntersectionObserver' in window){[...document.querySelectorAll('.need-card,.service-row,.faq-item')].forEach((item,index)=>item.style.setProperty('--reveal-delay',String((index%5)*65)+'ms'));}
  document.documentElement.classList.add('experience-ready');
