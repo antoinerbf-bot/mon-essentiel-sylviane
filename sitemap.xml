@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://monessentiel.be/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://monessentiel.be/accompagnement-energetique.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://monessentiel.be/soin-enelph.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://monessentiel.be/soin-metamorphique.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://monessentiel.be/soin-essenien.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://monessentiel.be/chi-nei-tsang.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://monessentiel.be/ateliers.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
 </urlset>
